@@ -9,40 +9,28 @@ class StudentSeeder extends Seeder
 {
     public function run(): void
     {
-        $students = [
-            [
-                'name' => 'Juan dela Cruz',
-                'email' => 'juan@nemsu.edu.ph',
-                'course' => 'BSCS',
-                'year_level' => 2,
-                'student_number' => '2024-0001',
-            ],
-            [
-                'name' => 'Maria Santos',
-                'email' => 'maria@nemsu.edu.ph',
-                'course' => 'BSIT',
-                'year_level' => 3,
-                'student_number' => '2023-0042',
-            ],
-            [
-                'name' => 'John Doe',
-                'email' => 'john@nemsu.edu.ph',
-                'course' => 'BSCS',
-                'year_level' => 1,
-                'student_number' => '2025-0101',
-            ],
-            [
-                'name' => 'Ana Reyes',
-                'email' => 'ana@nemsu.edu.ph',
-                'course' => 'BSIS',
-                'year_level' => 4,
-                'student_number' => '2022-0089',
-            ],
+        $names = [
+            'Juan dela Cruz', 'Maria Clara Santos', 'Jose Rizal Mercado', 'Andres Bonifacio',
+            'Gabriela Silang', 'Emilio Aguinaldo', 'Apolinario Mabini', 'Melchora Aquino',
+            'Antonio Luna', 'Gregorio del Pilar', 'Teresa Magbanua', 'Marcelo del Pilar',
+            'Graciano Lopez Jaena', 'Juan Luna', 'Josefa Llanes Escoda', 'Diego Silang',
+            'Lapu Lapu', 'Sultan Kudarat', 'Francisco Balagtas', 'Leona Florentino',
+            'Trinidad Tecson', 'Macario Sakay', 'Jose Burgos', 'Paciano Rizal', 'Corazon Reyes',
         ];
+        $courses = ['BSCS', 'BSIT', 'BSIS', 'BSEMC', 'BSCpE'];
 
-        foreach ($students as $student) {
-            Student::firstOrCreate(['email' => $student['email']], $student);
+        foreach ($names as $i => $name) {
+            $slug = strtolower(str_replace(' ', '.', $name));
+
+            Student::updateOrCreate(
+                ['email' => "{$slug}@nemsu.edu.ph"],
+                [
+                    'name' => $name,
+                    'course' => $courses[$i % count($courses)],
+                    'year_level' => ($i % 4) + 1,
+                    'student_number' => sprintf('2025-%05d', $i + 1),
+                ]
+            );
         }
     }
 }
-
