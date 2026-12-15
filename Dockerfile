@@ -4,7 +4,7 @@ FROM php:8.4-apache
 # System packages + PHP extensions Laravel needs (pdo_pgsql for Supabase)
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git unzip libzip-dev libicu-dev libpq-dev ca-certificates \
-    && docker-php-ext-install pdo_pgsql pgsql zip intl bcmath opcache \
+    && docker-php-ext-install pdo_mysql pdo_pgsql pgsql zip intl bcmath opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
