@@ -30,7 +30,6 @@ class NotificationSeeder extends Seeder
                     [
                         'message' => $msg,
                         'type' => $type,
-                        'icon' => $icon,
                         'is_read' => $read,
                         'action_url' => $url,
                         'read_at' => $readAt,
@@ -53,7 +52,6 @@ class NotificationSeeder extends Seeder
                     [
                         'message' => $msg,
                         'type' => $type,
-                        'icon' => $icon,
                         'is_read' => $read,
                         'action_url' => $url,
                         'read_at' => $readAt,
@@ -75,7 +73,6 @@ class NotificationSeeder extends Seeder
                     [
                         'message' => $msg,
                         'type' => $type,
-                        'icon' => $icon,
                         'is_read' => $read,
                         'action_url' => $url,
                         'read_at' => $readAt,
