@@ -210,5 +210,5 @@ Route::prefix('v1')
 
 // Module 15 direct resource route (/api/students)
 Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('students', StudentController::class);
+    Route::apiResource('students', StudentController::class)->names('legacy.students');
 });
